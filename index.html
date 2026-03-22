@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Avançado - Cirurgia Plástica: Retalhos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:not(.answered):hover {
+            background-color: #e2e8f0;
+            cursor: pointer;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534 !important;
+        }
+        .wrong {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+        .disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-20">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white py-8 shadow-md">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Treinamento Avançado: Retalhos</h1>
+            <p class="text-blue-200 text-lg">Provas de Residência Médica, ENARE e Faculdade</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 mt-8" id="quiz-container">
+        <!-- O conteúdo será injetado aqui via JavaScript -->
+    </main>
+
+    <footer class="text-center text-slate-500 text-sm mt-12 pb-8">
+        <p>Desenvolvido para treinamento intensivo baseado em evidências.</p>
+    </footer>
+
+    <script>
+        const quizData = [
+            // TÓPICO 1
+            {
+                topic: "TÓPICO 1: Princípios Básicos, Fisiologia, Vascularização e Complicações",
+                id: 1,
+                text: "Um paciente de 55 anos, tabagista de longa data (carga tabágica de 40 anos-maço), é submetido à ressecção de um extenso sarcoma no dorso, resultando em um defeito que expõe o periosteal das vértebras. O cirurgião opta por um retalho musculocutâneo pediculado do latíssimo do dorso, mas decide realizar um procedimento de 'autonomização' prévia. Sobre o princípio fisiológico e o manejo temporal dessa técnica, assinale a alternativa correta:",
+                options: [
+                    "A) A autonomização consiste na secção total do pedículo dominante no primeiro tempo cirúrgico, obrigando o retalho a sobreviver pela rede capilar subdérmica por 48 horas.",
+                    "B) O pico máximo de fluxo sanguíneo no retalho após o estímulo de isquemia induzida pela autonomização ocorre por volta do 7º dia, sendo seguro elevar o retalho definitivamente entre 10 e 14 dias.",
+                    "C) A autonomização é uma estratégia restrita aos retalhos de fluxo reverso, pois inverte a pressão hidrostática nas válvulas venosas.",
+                    "D) Em pacientes tabagistas, a autonomização é contraindicada devido ao alto risco de necrose precoce induzida pela vasoconstrição da nicotina somada à secção cirúrgica.",
+                    "E) A autonomização padrão dispensa incisões na periferia do território cutâneo, baseando-se apenas na ligadura de vasos perfurantes centrais guiada por Doppler."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>A) Incorreta.</strong> A autonomização não corta o pedículo dominante no início. Ela corta <em>parte</em> do suprimento secundário para treinar o retalho a sobreviver pelo pedículo que será efetivamente usado.<br>
+                <strong>B) Correta.</strong> A autonomização atinge seu pico de hiperemia inflamatória/fluxo compensatório em cerca de 7 dias. O período ideal (seguro) para elevar e transferir o retalho é entre 10 e 14 dias.<br>
+                <strong>C) Incorreta.</strong> É usada em retalhos axiais e pediculados em geral para otimizar perfusão, não sendo restrita a fluxo reverso.<br>
+                <strong>D) Incorreta.</strong> Pacientes com fatores de risco para isquemia (irradiados, tabagistas) são justamente as principais indicações de autonomização para garantir sobrevida tecidual.<br>
+                <strong>E) Incorreta.</strong> A autonomização padrão é feita cirurgicamente através de incisões na periferia do território do retalho (ou elevação parcial).`
+            },
+            {
+                topic: "TÓPICO 1: Princípios Básicos, Fisiologia, Vascularização e Complicações",
+                id: 2,
+                text: "Uma paciente de 68 anos, diabética, apresenta uma úlcera crônica no terço inferior da perna direita, com exposição do tendão do calcâneo. A equipe cirúrgica planeja a cobertura do defeito com um retalho que utiliza o fluxo sanguíneo retrógrado de uma artéria calibrosa, associada a um nervo sensitivo e uma veia superficial do membro inferior. Qual retalho está sendo descrito e qual sua classificação quanto à vascularização?",
+                options: [
+                    "A) Retalho anterolateral da coxa (ALT) – Retalho perfurante livre.",
+                    "B) Retalho de fíbula – Retalho osteocutâneo microcirúrgico.",
+                    "C) Retalho sural reverso – Retalho fasciocutâneo de fluxo reverso.",
+                    "D) Retalho de gastrocnêmio medial – Retalho muscular axial.",
+                    "E) Retalho inguinal (Groin flap) – Retalho axial randomizado."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A) Incorreta.</strong> ALT baseia-se no ramo descendente da artéria circunflexa femoral lateral, na coxa.<br>
+                <strong>B) Incorreta.</strong> Fíbula é osso/osteocutâneo, usado na cabeça, pescoço ou ossos longos.<br>
+                <strong>C) Correta.</strong> O retalho sural reverso é um clássico retalho fasciocutâneo de fluxo reverso, baseado na artéria sural, amplamente usado para reconstruir calcâneo e terço distal de perna.<br>
+                <strong>D) Incorreta.</strong> É um retalho axial muscular padrão, de base proximal, usado para o joelho/terço superior da perna.<br>
+                <strong>E) Incorreta.</strong> O Groin flap baseia-se na artéria circunflexa ilíaca superficial (axial, não randomizado).`
+            },
+            {
+                topic: "TÓPICO 1: Princípios Básicos, Fisiologia, Vascularização e Complicações",
+                id: 3,
+                text: "Durante a confecção de um retalho cutâneo puramente aleatório (randomizado) para cobertura de um defeito no tronco, o residente de cirurgia desenha um retalho com base de 2 cm e comprimento de 8 cm. No terceiro dia de pós-operatório, a porção mais distal do retalho apresenta-se escura, fria e com ausência de sangramento à escarificação. O erro técnico e o diagnóstico fisiopatológico são, respectivamente:",
+                options: [
+                    "A) Relação comprimento:base excedeu 2:1; necrose por insuficiência arterial do plexo subdérmico.",
+                    "B) Relação comprimento:base menor que 4:1; congestão venosa por ausência de pedículo pérvio.",
+                    "C) Desenho inadequado do retalho axial; falência microvascular por lesão de reperfusão.",
+                    "D) Ausência de autonomização prévia; trombose da artéria perfurante muscular central.",
+                    "E) Relação base:comprimento excedeu 3:1; necrose secundária à infecção invasiva aguda."
+                ],
+                correctIndex: 0,
+                explanation: `<strong>A) Correta.</strong> Retalhos randomizados dependem do plexo subdérmico e não têm um vaso principal. Para garantir o suprimento arterial até a ponta, a relação limite de comprimento para a base (largura) não deve ultrapassar 2:1 no tronco/membros. Como a base era 2 cm, o máximo seria 4 cm. Aos 8 cm, a ponta sofre isquemia.<br>
+                <strong>B) Incorreta.</strong> A congestão venosa deixaria o retalho cianótico e congesto, não "escuro, frio e sem sangramento".<br>
+                <strong>C, D e E) Incorretas.</strong> Não se trata de retalho axial, nem perfurante, e a descrição não é de infecção aguda.`
+            },
+            {
+                topic: "TÓPICO 1: Princípios Básicos, Fisiologia, Vascularização e Complicações",
+                id: 4,
+                text: "Na avaliação clínica de um retalho microcirúrgico nas primeiras 24 horas de pós-operatório, a equipe nota que o tecido transferido apresenta uma coloração arroxeada/azulada, está edemaciado (intumescido) e, à digitopressão, o enchimento capilar é extremamente rápido (menos de 1 segundo). A temperatura local está mantida ou levemente aumentada. Qual é a complicação em curso?",
+                options: [
+                    "A) Oclusão arterial aguda.",
+                    "B) Vasoespasmo arterial transitório.",
+                    "C) Comprometimento venoso (congestão).",
+                    "D) Efeito de reperfusão por excesso de radicais livres.",
+                    "E) Necrose superficial fisiológica por descamação epidérmica."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A e B) Incorretas.</strong> Oclusão/espasmo arterial gera palidez, lentidão do enchimento capilar e resfriamento.<br>
+                <strong>C) Correta.</strong> Sinais de cianose (arroxeado), turgor aumentado (edema) e enchimento capilar extremamente rápido ("brisk") são patognomônicos de congestão venosa (o sangue entra, mas não consegue sair).<br>
+                <strong>D e E) Incorretas.</strong> Lesão de reperfusão gera edema generalizado e sofrimento tardio; necrose fisiológica não existe.`
+            },
+            {
+                topic: "TÓPICO 1: Princípios Básicos, Fisiologia, Vascularização e Complicações",
+                id: 5,
+                text: "Considere o conceito de 'Angiossomos'. A aplicação clínica desse conhecimento revolucionou a cirurgia reconstrutiva moderna. Assinale a definição correta desse conceito anatômico:",
+                options: [
+                    "A) São plexos venosos valvulados responsáveis por garantir a drenagem de retalhos de fluxo reverso nas extremidades.",
+                    "B) Representam unidades tridimensionais compostas por pele e tecidos subjacentes (fáscia, músculo, osso) supridas por um mesmo vaso fonte principal.",
+                    "C) São as zonas de anastomose capilar entre dois territórios arteriais adjacentes, também conhecidos como 'choke vessels'.",
+                    "D) É a classificação cirúrgica que divide os músculos do corpo humano com base no número de pedículos vasculares dominantes.",
+                    "E) Refere-se à taxa de perfusão tecidual medida por dopplerfluxometria no ápice de retalhos randomizados."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>A, C, D e E) Incorretas.</strong> Angiossomos não são plexos venosos, nem apenas anastomoses ou classificações musculares puras.<br>
+                <strong>B) Correta.</strong> Angiossomo é definido como a unidade tridimensional (pele, subcutâneo, fáscia, músculo e osso) suprida por um vaso arterial principal específico (conceito análogo ao dermátomo da neurologia).`
+            },
+            {
+                topic: "TÓPICO 1: Princípios Básicos, Fisiologia, Vascularização e Complicações",
+                id: 6,
+                text: "A reconstrução de defeitos em membros inferiores, especialmente na região distal da perna e pé, é desafiadora. Quando há exposição óssea sem o periósteo intacto, por que a utilização de um enxerto de pele está primariamente contraindicada, sendo mandatória a confecção de um retalho?",
+                options: [
+                    "A) Porque o osso sem periósteo induz uma resposta imunológica que rejeita enxertos autólogos.",
+                    "B) Porque o enxerto de pele necessita de imobilização absoluta, o que é impossível em articulações.",
+                    "C) Porque a epiderme do enxerto é rapidamente macerada pela exsudação medular óssea.",
+                    "D) Porque um enxerto depende de um leito receptor ricamente vascularizado para embebição plasmática e inosculação capilar, e o osso desnudado é avascular.",
+                    "E) Porque retalhos estimulam a neoformação de periósteo a partir de células-tronco do panículo adiposo, enquanto enxertos não possuem essa capacidade."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>A, B, C e E) Incorretas.</strong> Não tem relação primária com rejeição imunológica, imobilidade (embora importante, não é a causa da necrose em osso nu), ou exsudação.<br>
+                <strong>D) Correta.</strong> O enxerto sobrevive inicialmente por embebição plasmática e depois por revascularização (inosculação capilar). Estruturas sem aporte capilar exposto (osso sem periósteo, cartilagem sem pericôndrio, tendão sem paratendão) não conseguem nutrir um enxerto, causando sua necrose. Por isso, exige-se retalho (que traz seu próprio suprimento).`
+            },
+            // TÓPICO 2
+            {
+                topic: "TÓPICO 2: Biomecânica, Desenhos Geométricos e Técnicas de Mobilização",
+                id: 7,
+                text: "A Zetaplastia é uma técnica fundamental em cirurgia plástica para alongamento de cicatrizes retráteis. Considere um paciente com uma grave brida cicatricial na região cervical anterior, limitando a extensão do pescoço. O cirurgião planeja realizar uma zetaplastia com ângulos de 60 graus. Assinale a alternativa que melhor descreve o ganho teórico de comprimento e a justificativa para o uso desse ângulo específico:",
+                options: [
+                    "A) Ganho de 25%; é escolhido por ser o ângulo que causa a menor necrose de pontas, apesar do baixo alongamento.",
+                    "B) Ganho de 50%; é o ângulo ideal porque não altera a direção transversal da cicatriz original.",
+                    "C) Ganho de 73%; representa o melhor equilíbrio entre o ganho de comprimento no eixo da cicatriz e a força de tensão gerada perpendicularmente a ela.",
+                    "D) Ganho de 120%; é utilizado apenas quando se deseja criar uma força de tensão maciça nas bordas laterais.",
+                    "E) Ganho de 100%; permite que as pontas do retalho cruzem a linha média sem comprometer o plexo subdérmico."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A, B, D e E) Incorretas.</strong> Os ganhos teóricos de alongamento são: 30°=25%, 45°=50%, 60°=73%, 75°=100%, 90°=120%.<br>
+                <strong>C) Correta.</strong> A zetaplastia clássica com ângulo de 60 graus fornece um ganho teórico de 73%. É considerado o ângulo ótimo na prática clínica porque equilibra bem o ganho de comprimento e evita necrose nas pontas dos retalhos resultantes (ângulos menores necrosam, maiores criam tensão excessiva lateral).`
+            },
+            {
+                topic: "TÓPICO 2: Biomecânica, Desenhos Geométricos e Técnicas de Mobilização",
+                id: 8,
+                text: "Um carcinoma basocelular foi ressecado na região malar esquerda, deixando um defeito desenhado cirurgicamente em formato de losango, com ângulos internos de 60° e 120°. A equipe de plástica confecciona um retalho adjacente com geometria idêntica e o transpõe para cobrir o defeito. O tecido cede facilmente devido à frouxidão da pele lateral. Essa descrição corresponde clássica e especificamente ao:",
+                options: [
+                    "A) Retalho Bilobado.",
+                    "B) Retalho de Limberg (Romboide).",
+                    "C) Retalho de Dufourmentel.",
+                    "D) Retalho de Rotação de Fricke.",
+                    "E) Retalho de Avanço em V-Y."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>A) Incorreta.</strong> Bilobado usa dois lobos semicirculares consecutivos.<br>
+                <strong>B) Correta.</strong> O retalho Romboide (ou de Limberg) é caracterizado pelo desenho de um losango com ângulos matemáticos exatos de 60° e 120°, transpondo tecido perfeitamente para o defeito.<br>
+                <strong>C) Incorreta.</strong> Dufourmentel é uma modificação do romboide para casos onde o defeito é mais quadrado, redistribuindo a base.<br>
+                <strong>D e E) Incorretas.</strong> Fricke e V-Y não utilizam o desenho de losango.`
+            },
+            {
+                topic: "TÓPICO 2: Biomecânica, Desenhos Geométricos e Técnicas de Mobilização",
+                id: 9,
+                text: "Em relação à técnica de múltiplos retalhos e suas indicações, quando um cirurgião opta por fazer múltiplas zetaplastias pequenas em série (em 'sanfona') ao invés de uma única zetaplastia gigante de mesmo ângulo em uma cicatriz de queimadura extensa no membro superior, qual é a justificativa biomecânica correta?",
+                options: [
+                    "A) Uma zetaplastia única grande proporciona um alongamento absoluto menor do que a soma das pequenas zetaplastias.",
+                    "B) Múltiplas zetaplastias diminuem a necessidade de tecido saudável nas adjacências, pois recrutam pele da própria cicatriz.",
+                    "C) Embora uma zetaplastia grande criasse maior alongamento linear total, ela exigiria uma mobilização de tecido lateral excessiva, limitada pela largura do membro e tensão local.",
+                    "D) As zetaplastias pequenas garantem que o pedículo vascular axial do tecido cicatricial seja preservado em cada segmento.",
+                    "E) A técnica múltipla transforma a cicatriz em linha reta, melhorando a estética a longo prazo."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A) Incorreta.</strong> A zetaplastia grande dá o maior ganho linear <em>absoluto</em>.<br>
+                <strong>B) Incorreta.</strong> Recrutar tecido de cicatriz é desvantajoso e arriscado funcionalmente.<br>
+                <strong>C) Correta.</strong> Em áreas com largura limitada (como extremidades), uma única zetaplastia gigante exigiria um recrutamento transversal massivo de pele. Múltiplas pequenas garantem alongamento sequencial diluindo a força lateral e mantendo-se dentro do limite elástico do membro.<br>
+                <strong>D e E) Incorretas.</strong> Cicatrizes não possuem pedículo axial e a linha em sanfona justamente "quebra" a linha reta para prevenir contratura.`
+            },
+            {
+                topic: "TÓPICO 2: Biomecânica, Desenhos Geométricos e Técnicas de Mobilização",
+                id: 10,
+                text: "A reconstrução de um defeito no lábio superior após exérese tumoral foi planejada de modo que uma incisão triangular adjacente ao defeito fosse tracionada e suturada. O movimento da pele foi estritamente retilíneo (avanço para frente) em direção à área cruenta, e o fechamento da área doadora assumiu o formato de uma letra 'Y'. Esse padrão de movimento e sutura refere-se a um retalho de:",
+                options: [
+                    "A) Transposição simples.",
+                    "B) Interpolação.",
+                    "C) Rotação Dupla.",
+                    "D) Avanço em V-Y.",
+                    "E) Avanço em Y-V."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>A, B e C) Incorretas.</strong> Não descrevem movimentos estritamente lineares.<br>
+                <strong>D) Correta.</strong> No Avanço V-Y, incisa-se em 'V', a ilha de pele triangular é empurrada/avançada linearmente. O espaço vazio deixado para trás é fechado juntando as bordas, de forma que a cicatriz final assume o formato de 'Y'.<br>
+                <strong>E) Incorreta.</strong> O Y-V é o oposto: incisa-se 'Y' e, ao aproximar para trás, a cicatriz vira 'V' (usado para ganhar espaço de distensão, não para avançar ilhas de pele).`
+            },
+            {
+                topic: "TÓPICO 2: Biomecânica, Desenhos Geométricos e Técnicas de Mobilização",
+                id: 11,
+                text: "Um retalho bilobado foi planejado para fechar um defeito cirúrgico de 1,5 cm na asa nasal esquerda. A respeito da mecânica e do raciocínio estrutural desse retalho, é correto afirmar:",
+                options: [
+                    "A) Trata-se de um retalho de rotação pura, em que ambos os lobos pivotam ao redor do defeito para transferir tecido da bochecha.",
+                    "B) O primeiro lobo destina-se a fechar a área doadora do segundo lobo, enquanto o segundo lobo recobre o defeito primário.",
+                    "C) É um retalho de transposição geométrica onde o primeiro lobo preenche o defeito primário e o segundo lobo (menor) preenche o defeito deixado pelo primeiro lobo, permitindo fechamento primário na última área doadora.",
+                    "D) É classificado como um retalho de interpolação, pois exige uma ponte de pele sadia intacta sobre a qual o lobo principal será cruzado.",
+                    "E) Sua principal limitação é a necessidade de autonomização prévia de 14 dias antes do levantamento do segundo lobo cutâneo."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A) Incorreta.</strong> Não é simples rotação, é transposição (há um pivô, e os lobos cruzam tecido sadio adjacente de forma sequencial).<br>
+                <strong>B) Incorreta.</strong> A ordem está invertida na afirmativa.<br>
+                <strong>C) Correta.</strong> É um retalho de transposição bilobado, genial para o nariz. O defeito principal recebe o lobo 1 (maior, da mesma cor/textura). A área doadora do lobo 1 recebe o lobo 2 (menor, vindo de uma área com mais frouxidão). O defeito do lobo 2 é fechado primariamente. Isso distribui a tensão e evita distorcer a asa nasal.<br>
+                <strong>D e E) Incorretas.</strong> Não é interpolação (não tem ponte de pele sadia sob a qual o pedículo passa), não exige autonomização prévia na prática padrão.`
+            },
+            {
+                topic: "TÓPICO 2: Biomecânica, Desenhos Geométricos e Técnicas de Mobilização",
+                id: 12,
+                text: "Existem situações em que é necessário transferir tecido de um local distante sem manter contato direto com as bordas do defeito no primeiro momento cirúrgico. A base do retalho e o leito receptor ficam separados por uma faixa de pele íntegra, sendo necessária a liberação (secção) do pedículo após semanas. Essa técnica descreve mecanicamente um retalho de:",
+                options: [
+                    "A) Avanço bipediculado.",
+                    "B) Transposição romboide.",
+                    "C) Interpolação.",
+                    "D) Five-flap (Homem saltador).",
+                    "E) Retalho em V-T."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A, B, D e E) Incorretas.</strong> Todos estes são retalhos adjacentes e contínuos ao defeito, fechados em único tempo cirúrgico.<br>
+                <strong>C) Correta.</strong> A característica que define um retalho de Interpolação é que a base do retalho e o defeito receptor estão separados por tecido saudável (uma ponte de pele). O retalho cruza por cima dessa ponte para cobrir o defeito, exigindo um segundo tempo cirúrgico (após algumas semanas) para seccionar o pedículo vascular que os une (ex: Retalho Paramediano Frontal para nariz).`
+            },
+            // TÓPICO 3
+            {
+                topic: "TÓPICO 3: Aplicações Clínicas Complexas (Face, Mama, Genitália e Extremidades)",
+                id: 13,
+                text: "Um homem de 72 anos apresenta um carcinoma espinocelular acometendo 40% do lábio inferior, envolvendo a borda do vermelhão, mucosa e pele. A ressecção cirúrgica com margens livres deixa um defeito que não permite fechamento primário sem grave microstomia. Dentre as opções abaixo, qual representa a melhor escolha descrita na literatura e no raciocínio clínico para manter a competência esfincteriana e a anatomia local?",
+                options: [
+                    "A) Fechamento primário forçado por planos, tracionando o músculo orbicular da boca.",
+                    "B) Enxerto de pele total retirado da região supraclavicular associado a enxerto de mucosa oral.",
+                    "C) Retalhos locais de avanço e rotação que recrutam tecidos da bochecha e reconstrução de comissuras (ex: Retalho de Webster-Bernard).",
+                    "D) Retalho livre microcirúrgico anterolateral da coxa com anastomose na artéria facial.",
+                    "E) Zetaplastia simples de grande angulação (75 graus) no lábio superior para avançar tecido inferiormente."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A) Incorreta.</strong> Defeitos maiores que 30% no lábio não toleram fechamento primário; causam microstomia severa (impossibilidade de abrir a boca funcionalmente).<br>
+                <strong>B e D) Incorretas.</strong> Enxertos não reconstroem o esfíncter muscular. Retalhos livres são muito volumosos e amiméticos, não restaurando o anel orbicular dinâmico para a continência salivar/fonatória de forma ideal.<br>
+                <strong>C) Correta.</strong> Para defeitos extensos de lábio (>30-40%), o padrão-ouro é mobilizar tecidos adjacentes da bochecha com técnicas que preservem a inervação motora e a camada miomucosa, como os retalhos de Webster-Bernard ou de Karapandzic.`
+            },
+            {
+                topic: "TÓPICO 3: Aplicações Clínicas Complexas (Face, Mama, Genitália e Extremidades)",
+                id: 14,
+                text: "Para a reconstrução de um defeito cirúrgico massivo e profundo acometendo todo o dorso e ponta nasal (após ressecção de CBC infiltrante), associado à perda das cartilagens alares, qual a sequência reconstrutiva que fornece a melhor correspondência de cor, textura e volume?",
+                options: [
+                    "A) Retalho bilobado do dorso nasal simples e imediato.",
+                    "B) Enxerto de cartilagem auricular seguido de enxerto de pele total espesso da região inguinal.",
+                    "C) Retalhos nasogenianos de avanço simples bilateral para fechar o defeito primariamente.",
+                    "D) Retalho paramediano frontal (interpolado) associado a enxertia de suporte cartilaginoso estrutural (ex: concha auricular), realizado em múltiplos tempos.",
+                    "E) Retalho romboide duplo captando tecido frouxo da região periorbital."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>A, C e E) Incorretas.</strong> Não fornecem cobertura longa ou tecido em quantidade suficiente para reconstruir todo o dorso e a ponta de forma tridimensional e com suporte.<br>
+                <strong>B) Incorreta.</strong> Enxertos cutâneos afundam, contraem e não pegam bem sobre cartilagens expostas extensas, gerando retração cicatricial inestética.<br>
+                <strong>D) Correta.</strong> O Retalho Paramediano Frontal é o "padrão-ouro" para grandes defeitos nasais. Ele fornece a melhor cor, espessura e textura. Frequentemente, aplica-se a técnica em sanduíche (enxerto de cartilagem da orelha entre a mucosa do novo forro nasal e o retalho frontal) com autonomização, pois é um retalho de interpolação.`
+            },
+            {
+                topic: "TÓPICO 3: Aplicações Clínicas Complexas (Face, Mama, Genitália e Extremidades)",
+                id: 15,
+                text: "Uma mulher de 42 anos será submetida a uma mastectomia total à direita devido a um carcinoma ductal invasivo. Ela deseja a reconstrução imediata utilizando tecidos autólogos e demonstra preocupação significativa com a força funcional do seu abdome no pós-operatório, pois é atleta amadora. Entre as opções abaixo, a abordagem que oferece excelente volume utilizando tecido abdominal, mas poupa a função da parede muscular, é:",
+                options: [
+                    "A) Retalho do músculo Latíssimo do Dorso sem implante.",
+                    "B) Retalho miocutâneo TRAM pediculado.",
+                    "C) Retalho miocutâneo TRAM livre.",
+                    "D) Retalho DIEP (perfurante da artéria epigástrica inferior profunda).",
+                    "E) Retalho fasciocutâneo sural de fluxo reverso."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>A) Incorreta.</strong> O Latíssimo do Dorso frequentemente necessita de implante (prótese) para atingir volume mamário simétrico e gera morbidade muscular no dorso/braço.<br>
+                <strong>B e C) Incorretas.</strong> O TRAM (Transverse Rectus Abdominis Myocutaneous) sacrifica o músculo reto abdominal (total ou parcialmente), gerando maior fraqueza da parede e risco de hérnias abdominais.<br>
+                <strong>D) Correta.</strong> O DIEP (Deep Inferior Epigastric Perforator) é a evolução do TRAM. Trata-se de um retalho livre puramente perfurante. O cirurgião disseca os vasos perfurantes preservando as fibras do músculo reto abdominal, o que garante excelente volume adiposo para a nova mama mantendo a força funcional do abdome da paciente.<br>
+                <strong>E) Incorreta.</strong> Retalho sural é para membro inferior.`
+            },
+            {
+                topic: "TÓPICO 3: Aplicações Clínicas Complexas (Face, Mama, Genitália e Extremidades)",
+                id: 16,
+                text: "Um paciente jovem sofre amputação traumática extensa do pênis, poupando a base. No planejamento cirúrgico de reconstrução (faloplastia total), busca-se um retalho que forneça quantidade adequada de pele maleável, permita a tubulização para criar uma neo-uretra ('tubo dentro de tubo') e possua um longo pedículo vascular calibroso favorável à microcirurgia. Baseado nos territórios vasculares, a escolha mais anatômica e descrita na prática avançada é:",
+                options: [
+                    "A) Retalho de Grande Dorsal miocutâneo.",
+                    "B) Retalho de fíbula osteocutâneo.",
+                    "C) Retalho Anterolateral da Coxa (ALT) associado à fáscia.",
+                    "D) Retalho glabelar em dobradiça.",
+                    "E) Retalho pediculado inguinal de fluxo reverso."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>A e B) Incorretas.</strong> O Grande Dorsal é frequentemente muito espesso (tecido adiposo) dependendo do biotipo; Fíbula fornece um pilar ósseo rígido, não sendo a pele mais maleável para "tubo dentro de tubo".<br>
+                <strong>C) Correta.</strong> O Retalho Anterolateral da Coxa (ALT) associado à sua fáscia é excepcionalmente versátil na faloplastia. A pele pode ser dissecada fina, tem extensão suficiente para ser tubulizada (uretra e eixo peniano), e seu pedículo (ramo descendente da circunflexa femoral lateral) é calibroso e seguro para microcirurgia.<br>
+                <strong>D e E) Incorretas.</strong> Glabelar é minúsculo (rosto); inguinal não tem pedículo microcirúrgico ótimo neste contexto.`
+            },
+            {
+                topic: "TÓPICO 3: Aplicações Clínicas Complexas (Face, Mama, Genitália e Extremidades)",
+                id: 17,
+                text: "Um paciente apresenta um tumor recidivado na cavidade oral, com infiltração de soalho de boca e grande porção da mandíbula. Após a hemimandibulectomia, é necessário reconstruir tanto a barreira mucosa/cutânea quanto o arco ósseo mandibular para suportar futuros implantes dentários. O padrão para essa reconstrução osteocutânea complexa é o:",
+                options: [
+                    "A) Retalho livre de Fíbula.",
+                    "B) Retalho miocutâneo do peitoral maior.",
+                    "C) Retalho de fáscia temporal associado a enxerto de osso ilíaco não vascularizado.",
+                    "D) Retalho cutâneo radial do antebraço de fluxo reverso.",
+                    "E) Retalho muscular de reto abdominal."
+                ],
+                correctIndex: 0,
+                explanation: `<strong>B, D e E) Incorretas.</strong> São retalhos apenas de partes moles, não recompõem a força estrutural óssea da mandíbula.<br>
+                <strong>C) Incorreta.</strong> Enxerto ósseo não vascularizado em leitos oncológicos da face (frequentemente irradiados) é contraindicado pelo altíssimo índice de absorção e extrusão/necrose.<br>
+                <strong>A) Correta.</strong> O retalho livre osteocutâneo de Fíbula é o padrão-ouro. Ele fornece um segmento ósseo denso e longo o suficiente para fixação com placas de titânio (aceitando implantes dentários perfeitamente) e uma ilha de pele excelente para o novo soalho da boca.`
+            },
+            {
+                topic: "TÓPICO 3: Aplicações Clínicas Complexas (Face, Mama, Genitália e Extremidades)",
+                id: 18,
+                text: "Em uma cirurgia oncológica dermatológica na face, um defeito de 1 cm é criado exatamente na região medial da pálpebra inferior com proximidade ao canto interno do olho. Há necessidade de tecido com cor, espessura e laxidade muito semelhantes, mas sem risco de causar ectrópio (eversão da pálpebra) pela tração vertical cicatricial. A técnica rotineiramente utilizada que mobiliza tecido da região entre as sobrancelhas para esse fim é o:",
+                options: [
+                    "A) Retalho de Fricke.",
+                    "B) Retalho dorsal nasal rotacional.",
+                    "C) Retalho de avanço miocutâneo do platisma.",
+                    "D) Retalho Glabelar (rotação/avanço).",
+                    "E) Zetaplastia múltipla de canto de olho."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>A) Incorreta.</strong> Retalho de Fricke é transferido lateralmente (trazido da têmpora/fronte lateral).<br>
+                <strong>B, C e E) Incorretas.</strong> Vetores inadequados para essa zona ou técnicas com propósitos diferentes (platisma é no pescoço/terço inferior da face).<br>
+                <strong>D) Correta.</strong> O retalho Glabelar é classicamente desenhado na linha média (região frouxa entre os supercílios). É mobilizado como rotação/avanço e se ajusta perfeitamente ao canto interno e terço medial das pálpebras, fornecendo pele com textura ideal e prevenindo trações verticais que levariam ao ectrópio.`
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('quiz-container');
+            let currentTopic = '';
+
+            quizData.forEach((question, index) => {
+                // Header do tópico, se for um novo tópico
+                if (question.topic !== currentTopic) {
+                    currentTopic = question.topic;
+                    const topicHeader = document.createElement('h2');
+                    topicHeader.className = "text-2xl font-bold text-blue-800 mt-12 mb-6 border-b-2 border-blue-200 pb-2";
+                    topicHeader.textContent = currentTopic;
+                    container.appendChild(topicHeader);
+                }
+
+                // Card da questão
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl shadow-md p-6 mb-8 border border-slate-200";
+
+                // Título e texto
+                const qHeader = document.createElement('div');
+                qHeader.className = "mb-4";
+                qHeader.innerHTML = `<h3 class="text-lg font-bold text-slate-700 mb-2">Questão ${index + 1}</h3>
+                                     <p class="text-slate-600 leading-relaxed">${question.text}</p>`;
+                card.appendChild(qHeader);
+
+                // Opções
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = "space-y-3";
+
+                const explanationDiv = document.createElement('div');
+                explanationDiv.className = "hidden mt-6 p-4 bg-slate-50 border-l-4 border-blue-500 rounded-r-md text-slate-700 text-sm leading-relaxed";
+                explanationDiv.innerHTML = `<h4 class="font-bold text-blue-800 mb-2">Gabarito Comentado:</h4>${question.explanation}`;
+
+                question.options.forEach((optText, optIndex) => {
+                    const btn = document.createElement('div');
+                    btn.className = "option-btn p-3 rounded-lg border border-slate-300 bg-white text-slate-700 cursor-pointer";
+                    btn.textContent = optText;
+                    
+                    btn.onclick = () => {
+                        // Impedir múltiplos cliques
+                        if (optionsContainer.classList.contains('answered')) return;
+                        optionsContainer.classList.add('answered');
+
+                        // Marcar todas as opções como disabled
+                        Array.from(optionsContainer.children).forEach((child, i) => {
+                            child.classList.add('disabled');
+                            if (i === question.correctIndex) {
+                                child.classList.add('correct');
+                            } else if (i === optIndex && optIndex !== question.correctIndex) {
+                                child.classList.add('wrong');
+                            }
+                        });
+
+                        // Mostrar explicação
+                        explanationDiv.classList.remove('hidden');
+                    };
+
+                    optionsContainer.appendChild(btn);
+                });
+
+                card.appendChild(optionsContainer);
+                card.appendChild(explanationDiv);
+                container.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>
